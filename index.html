@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://deuroi.com.br/utm/pxchdzms2bcfmc6qzm2yys3y.js"></script>
-<script src="https://deuroi.com.br/ab/abpkfgrqog27suwnabv713cj.js"></script>
 <title>Kit do Massoterapeuta – Fichas de Pré e Pós-atendimento</title>
 <meta name="description" content="9 fichas em PDF prontas para imprimir: anamnese, registro de sessão, termo, agenda e orientações pós-massagem. Atendimento mais profissional desde a primeira cliente.">
 <link rel="preload" as="image" href="img/mockup-700.webp" imagesrcset="img/mockup-700.webp 700w, img/mockup-1200.webp 1200w" imagesizes="(max-width:760px) 92vw, 560px" fetchpriority="high">
 <meta name="claude:search" content="Página de vendas do Kit do Massoterapeuta, um conjunto de 9 fichas em PDF para imprimir, de pré e pós-atendimento em massoterapia. Mostra o mockup, as fichas passando, fotos das fichas impressas, benefícios, bônus, dois planos de preço, garantia e perguntas frequentes. Visual creme, verde e terracota com aquarela, no estilo landing page de produto digital low ticket.">
-<!-- Rastreamento UTM -> Payt (cole no <head>, antes do pixel e de outros scripts) -->
+<!-- Rastreamento UTM -> Cakto (cole no <head>, antes do pixel e de outros scripts) -->
 <script>
 (function(){
-var H=["checkout.payt.com.br","payfast.greenn.com.br"],K="ck_utms",q=new URLSearchParams(location.search),p={},s;
+var H=["payfast.greenn.com.br","pay.cakto.com.br"],K="ck_utms",q=new URLSearchParams(location.search),p={},s;
 ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","sck","src","fbclid"].forEach(function(k){var v=q.get(k);if(v)p[k]=k==="fbclid"?v.trim():v.trim().replace(/\s+-\s+/g,"_").replace(/\s+/g,"_")});
 try{if(Object.keys(p).length)localStorage.setItem(K,JSON.stringify({d:p,e:Date.now()+6048e5}));else if((s=JSON.parse(localStorage.getItem(K)))&&s.e>Date.now())p=s.d}catch(e){}
 function f(h){try{if(!Object.keys(p).length)return h;var u=new URL(h,location.href),x=[];if(H.indexOf(u.hostname)<0)return h;for(var k in p)if(!u.searchParams.has(k))x.push(k+"="+encodeURIComponent(p[k]));if(x.length)u.search=(u.search?u.search+"&":"?")+x.join("&");return u.href}catch(e){return h}}
@@ -99,7 +98,7 @@ p{margin:0 0 12px}
     <p class="lead">Anamnese, termo, registro de sessão, agenda e mais. É só imprimir e usar hoje.</p>
     <div class="pic" id="capa-topo" role="button" tabindex="0" aria-label="Ver as fichas" style="cursor:pointer"><img src="img/mockup-700.webp" srcset="img/mockup-700.webp 700w, img/mockup-1200.webp 1200w" sizes="(max-width:760px) 92vw, 560px" fetchpriority="high" decoding="async" alt="Capa do Kit do Massoterapeuta com fichas de anamnese, registro de sessão, agenda, registro da cliente e termo em leque" width="1200" height="1048"></div>
     <a class="btn" href="#oferta">Quero o meu kit</a>
-    <div class="trust"><span>Acesso imediato</span><span>Imprima quantas vezes quiser</span><span>Garantia de 7 dias</span></div>
+    <div class="trust"><span>Acesso imediato</span><span>Imprima quantas vezes quiser</span><span>Garantia de 30 dias</span></div>
   </div>
 </header>
 
@@ -283,10 +282,10 @@ p{margin:0 0 12px}
 </style>
 <section class="band gar">
   <div class="in">
-    <img class="seal-img" src="img/garantia-7-dias.webp" alt="Selo de 7 dias de garantia" width="300" height="300" loading="lazy" decoding="async">
+    <img class="seal-img" src="img/garantia-30-dias.webp" alt="Selo de 30 dias de garantia" width="300" height="300" loading="lazy" decoding="async">
     <div>
       <h2>Risco zero pra você</h2>
-      <p>Você tem 7 dias de garantia, conforme o Código de Defesa do Consumidor. Não gostou? Pede o reembolso e recebe todo o seu dinheiro de volta, sem perguntas.</p>
+      <p>Você tem 30 dias de garantia. Não gostou? Pede o reembolso e recebe todo o seu dinheiro de volta, sem perguntas.</p>
     </div>
   </div>
 </section>
@@ -325,9 +324,9 @@ footer .sc{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 <script>
 {
 // Cole aqui os links de checkout (Payt, Kiwify, Hotmart…)
-const CHECKOUT_BASICO   = 'https://checkout.payt.com.br/bb56fbce7f9830b2713912806344daef'; // R$ 14,90 (Payt)
-const CHECKOUT_COMPLETO = 'https://checkout.payt.com.br/758de329e3715d9f9c96d763da91e663'; // R$ 24,90 (Payt)
-const CHECKOUT_OFERTA   = 'https://checkout.payt.com.br/687a4c62d81a444db9be9335d6882eec'; // Popup ao clicar no Básico: Completo por R$ 19,90 (Payt)
+const CHECKOUT_BASICO   = 'https://payfast.greenn.com.br/redirect/860333'; // R$ 14,90 (Greenn)
+const CHECKOUT_COMPLETO = 'https://payfast.greenn.com.br/redirect/860334'; // R$ 24,90 (Greenn)
+const CHECKOUT_OFERTA   = 'https://payfast.greenn.com.br/redirect/858607'; // R$ 19,90 (Oferta para quem clicou no básico).
 
 const fichas=[
  ['anamnese','Ficha de Anamnese','Saúde, queixa, mapa do corpo, alergias e preferências.'],
@@ -376,7 +375,7 @@ const faq=[
  ['Qual a diferença entre o Básico e o Completo?','Os dois têm as 9 fichas, para cuidar da cliente antes, durante e depois da sessão. O Completo vem também com 3 bônus: posts para o Instagram, mensagens prontas para o WhatsApp e o guia de preços e pacotes.'],
  ['Serve para quem está começando ou atende a domicílio?','Serve, e ajuda muito. Quem está começando já passa a imagem de profissional desde a primeira cliente. E quem atende a domicílio só precisa levar as fichas numa prancheta.'],
  ['As fichas servem para qualquer tipo de massagem?','Sim. Elas foram pensadas para massoterapia em geral: relaxante, terapêutica, desportiva, drenagem, pedras quentes e outras técnicas. Os campos de anamnese e de registro valem para todas.'],
- ['E se eu não gostar?','Você tem 7 dias de garantia. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem burocracia.']
+ ['E se eu não gostar?','Você tem 30 dias de garantia. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem burocracia.']
 ];
 document.getElementById('faq').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
@@ -475,18 +474,18 @@ zv.addEventListener('close',rs);
     </div>
     <div id="ex2" hidden>
       <span class="gift">🎁 Obrigada! Um presente pra você</span>
-      <h3>Kit Completo + 3 bônus com desconto</h3>
+      <h3>Kit Completo + 3 bônus com 40% OFF</h3>
       <p>Só agora: as 9 fichas e os 3 bônus com desconto especial</p>
       <p style="margin:0"><s>R$ 24,90</s></p>
-      <strong>R$ 19,90</strong>
-      <a class="btn" id="ex-cta" href="#">Quero com desconto</a>
+      <strong>R$ 14,90</strong>
+      <a class="btn" id="ex-cta" href="#">Quero com 40% OFF</a>
       <button type="button" class="no" data-close>Não, obrigada</button>
     </div>
   </div>
 </dialog>
 <script>
 // === CONFIGURAÇÃO DO POPUP DE SAÍDA ===
-var EXIT_CHECKOUT='https://checkout.payt.com.br/687a4c62d81a444db9be9335d6882eec?src=popup_saida';   // oferta do popup (Payt)
+var EXIT_CHECKOUT='https://payfast.greenn.com.br/redirect/860333?src=popup_saida';   // link do checkout da oferta Completo R$ 14,90 (Greenn)
 var EXIT_SHEET_URL='https://script.google.com/macros/s/AKfycbzkHmgSLjPp9E4gHI131J9uimcAReVbXZElCyFxMT9pBr7maH7933wWY--ISPOfErzgDA/exec';  // URL do Apps Script que grava na planilha
 (function(){
 var ex=document.getElementById('ex');if(!ex||!ex.showModal)return;
@@ -499,7 +498,7 @@ function sheet(d){if(!EXIT_SHEET_URL)return;d.id=SID;d.disp=matchMedia('(pointer
   try{var u=JSON.parse(localStorage.getItem('ck_utms')||'{}').d||{};d.utm=u.utm_content||''}catch(e){d.utm=''}
   try{navigator.sendBeacon?navigator.sendBeacon(EXIT_SHEET_URL,JSON.stringify(d)):fetch(EXIT_SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(d)})}catch(e){}}
 // quem clicou em comprar não vê o popup
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payt"],a[href*="greenn"],#cta-basico');if(a&&!ex.contains(a))bought=true},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="greenn"],#cta-basico');if(a&&!ex.contains(a))bought=true},true);
 setTimeout(function(){armed=true},8000); // só depois de 8s na página
 // links internos (ex.: "Quero o meu kit" → #oferta) rolam sem mexer no histórico e não acionam o popup
 var calm=0;

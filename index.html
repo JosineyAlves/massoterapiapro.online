@@ -250,7 +250,6 @@ p{margin:0 0 12px}
       </div>
     </div>
     <p class="pay">Pix ou cartão · Chega no seu e-mail na hora</p>
-    <div class="duv"><b>Ainda em dúvida?</b><button type="button" onclick="window.openExit&&openExit()">Me conta o que faltou</button></div>
   </div>
 </section>
 
@@ -323,7 +322,7 @@ footer .sc{color:#fff;font-size:22px;display:block;margin-bottom:6px}
 {
 // Cole aqui os links de checkout (Payt, Kiwify, Hotmart…)
 const CHECKOUT_BASICO   = 'https://payfast.greenn.com.br/redirect/860333'; // R$ 14,90 (Greenn)
-const CHECKOUT_COMPLETO = 'https://payfast.greenn.com.br/214597/offer/FuCIPh?b_id_1=215355&b_offer_1=BIPTrG'; // R$ 9,90 (Greenn)
+const CHECKOUT_COMPLETO = 'https://payfast.greenn.com.br/redirect/858610'; // R$ 9,90 (Greenn)
 const CHECKOUT_OFERTA   = 'https://payfast.greenn.com.br/redirect/858607'; // R$ 19,90 (Oferta para quem clicou no básico).
 
 const fichas=[
@@ -446,104 +445,6 @@ zv.addEventListener('close',rs);
 #ex .no{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 #ex [hidden]{display:none!important}
 </style>
-<dialog id="ex" aria-labelledby="ex-t">
-  <div class="bx">
-    <button type="button" class="x" aria-label="Fechar" data-close>×</button>
-    <div id="ex1">
-      <h3 id="ex-t">Antes de ir, me ajuda?</h3>
-      <p>Me conta em 1 clique: o que faltou pra você levar o kit hoje?</p>
-      <div class="op">
-        <button type="button" data-r="Achei caro">💸 Achei caro</button>
-        <button type="button" data-r="Não sei se vou usar">🤔 Não sei se vou usar</button>
-        <button type="button" data-r="Queria ver mais exemplos">📄 Queria ver mais exemplos das fichas</button>
-        <button type="button" data-r="Queria as fichas editáveis">✍️ Queria as fichas editáveis</button>
-        <button type="button" data-r="Vou comprar depois">⏰ Vou comprar depois</button>
-        <button type="button" data-r="Outro">✏️ Outro motivo</button>
-      </div>
-      <div id="ex-o" hidden><textarea id="ex-tx" maxlength="300" placeholder="Conta pra mim o que faltou…"></textarea><button type="button" class="btn go" id="ex-send">Enviar</button></div>
-    </div>
-    <div id="ex1b" hidden>
-      <h3 id="ex-q2">Só mais uma</h3>
-      <div class="op" id="ex-op2"></div>
-    </div>
-    <div id="ex2" hidden>
-      <span class="gift">💚 Obrigada pela resposta!</span>
-      <h3>Seu kit continua por R$ 9,90</h3>
-      <p>9 fichas + 3 bônus, com 30 dias de garantia.</p>
-      <a class="btn" id="ex-cta" href="#">Quero o meu kit</a>
-      <button type="button" class="no" data-close>Agora não</button>
-    </div>
-  </div>
-</dialog>
-<script>
-// === CONFIGURAÇÃO DO POPUP DE SAÍDA ===
-var EXIT_CHECKOUT='https://payfast.greenn.com.br/redirect/858610'; // mesmo checkout de R$ 9,90
-var EXIT_SHEET_URL='https://script.google.com/macros/s/AKfycbzkHmgSLjPp9E4gHI131J9uimcAReVbXZElCyFxMT9pBr7maH7933wWY--ISPOfErzgDA/exec';  // URL do Apps Script que grava na planilha
-(function(){
-var ex=document.getElementById('ex');if(!ex||!ex.showModal)return;
-var K='ex_shown',armed=false,bought=false;
-var done=false;try{done=!!sessionStorage.getItem(K)}catch(e){}
-if(!EXIT_CHECKOUT)return; // só liga o popup quando o link da oferta estiver configurado
-document.getElementById('ex-cta').href=EXIT_CHECKOUT;
-var SID=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function sheet(d){if(!EXIT_SHEET_URL)return;d.id=SID;d.disp=matchMedia('(pointer:coarse)').matches?'Celular':'Computador';
-  try{var u=JSON.parse(localStorage.getItem('ck_utms')||'{}').d||{};d.utm=u.utm_content||''}catch(e){d.utm=''}
-  try{navigator.sendBeacon?navigator.sendBeacon(EXIT_SHEET_URL,JSON.stringify(d)):fetch(EXIT_SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(d)})}catch(e){}}
-// quem clicou em comprar não vê o popup
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="greenn"],#cta-basico');if(a&&!ex.contains(a))bought=true},true);
-setTimeout(function(){armed=true},8000); // só depois de 8s na página
-// links internos (ex.: "Quero o meu kit" → #oferta) rolam sem mexer no histórico e não acionam o popup
-var calm=0;
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;
-  var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();calm=Date.now()+2500;t.scrollIntoView({behavior:'smooth'})});
-// toque na capa do topo → rola até as fichas de amostra (sem acionar o popup)
-(function(){var c=document.getElementById('capa-topo'),t=document.getElementById('produto');if(!c||!t)return;
-function go(){calm=Date.now()+2500;t.scrollIntoView({behavior:'smooth'});try{window.clarity&&clarity('event','capa_toque')}catch(e){}}
-c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})();
-function open(){if(done||!armed||bought||ex.open||document.querySelector('dialog[open]'))return;
-  done=true;try{sessionStorage.setItem(K,1)}catch(e){}
-  ex.showModal();track('ExitPopupView',{});try{window.clarity&&clarity('event','popup_abriu')}catch(e){}}
-ex.addEventListener('close',function(){if(!document.getElementById('ex2').hidden)return;try{window.clarity&&clarity('event','popup_fechou')}catch(e){}});
-window.openExit=function(){if(!ex.open&&!document.querySelector('dialog[open]')){ex.showModal();track('ExitPopupView',{origem:'bloco'});try{window.clarity&&clarity('event','popup_abriu_bloco')}catch(e){}}};
-(function(){var of=document.getElementById('oferta'),t0=0,last=Date.now();['click','touchstart','scroll','keydown'].forEach(function(ev){addEventListener(ev,function(){last=Date.now()},{passive:true})});setInterval(function(){if(!of)return;var r=of.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(!t0)t0=Date.now()}if(t0&&Date.now()-t0>20000&&Date.now()-last>8000)open()},1000)})();
-function track(n,d){try{window.fbq&&fbq('trackCustom',n,d)}catch(e){}try{window.gtag&&gtag('event',n,d)}catch(e){}}
-function answer(r,t){track('ExitPopupResposta',{motivo:r,texto:t||''});sheet({motivo:r,texto:t||''});
-  try{window.clarity&&clarity('set','motivo_saida',r)}catch(e){}
-  document.getElementById('ex1').hidden=true;document.getElementById('ex2').hidden=false}
-// embaralha as opções a cada visita ("Outro motivo" sempre por último) para a posição não influenciar a resposta
-(function(){var op=ex.querySelector('.op'),bs=[].slice.call(op.querySelectorAll('[data-r]:not([data-r="Outro"])'));
-  for(var k=bs.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=bs[k];bs[k]=bs[j];bs[j]=t}
-  var ot=op.querySelector('[data-r="Outro"]');bs.forEach(function(b){op.insertBefore(b,ot)})})();
-var Q2={'Achei caro':['Quanto faria sentido pra você?',['R$ 5','R$ 7,90','R$ 9,90','Não é o preço']],
-'Vou comprar depois':['O que te faz esperar?',['Sem dinheiro agora','Quero mostrar pra alguém','Ainda não confio','Ainda não atendo']],
-'Queria ver mais exemplos':['Qual ficha você quer ver?',['Anamnese','Registro de sessão','Termo','Todas']],
-'Queria as fichas editáveis':['Onde você preencheria?',['No celular','No computador','No tablet']],
-'Não sei se vou usar':['Você já atende clientes?',['Sim, toda semana','Às vezes','Ainda não comecei']]};
-function step2(r){var q=Q2[r];if(!q){answer(r);return}
-  document.getElementById('ex1').hidden=true;document.getElementById('ex1b').hidden=false;document.getElementById('ex-q2').textContent=q[0];
-  var o=document.getElementById('ex-op2');o.innerHTML='';q[1].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){document.getElementById('ex1b').hidden=true;answer(r,t)};o.appendChild(b)})}
-ex.querySelectorAll('#ex1 [data-r]').forEach(function(b){b.onclick=function(){
-  if(b.dataset.r==='Outro'){document.getElementById('ex-o').hidden=false;document.getElementById('ex-tx').focus();return}
-  step2(b.dataset.r)}});
-document.getElementById('ex-send').onclick=function(){answer('Outro',document.getElementById('ex-tx').value.trim().slice(0,300))};
-document.getElementById('ex-cta').addEventListener('click',function(){track('ExitPopupClique',{});sheet({clique:1})});
-ex.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){ex.close()}});
-ex.addEventListener('click',function(e){if(e.target===ex)ex.close()});
-// computador: mouse saindo pelo topo
-document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
-// celular: botão voltar
-if(matchMedia('(pointer:coarse)').matches){
-  try{history.pushState({ex:1},'',location.href)}catch(e){}
-  addEventListener('popstate',function(){var z=document.getElementById('zv');if(z&&z.open){z.close();try{history.pushState({ex:1},'',location.href)}catch(e){}return}
-    if(armed&&!bought&&!ex.open){open()}else{history.back()}});
-  // celular: rolou rápido para cima depois de ver a oferta
-  var seen=false,ly=scrollY,lt=Date.now(),of=document.getElementById('oferta');
-  addEventListener('scroll',function(){var y=scrollY,t=Date.now();
-    if(of&&y>of.offsetTop-200)seen=true;
-    if(seen&&ly-y>600&&t-lt<400&&t>calm)open();
-    if(t-lt>400){ly=y;lt=t}},{passive:true});
-}
-})();
-</script>
+
 </body>
 </html>
